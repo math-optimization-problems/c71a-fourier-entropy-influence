@@ -16,3 +16,9 @@ Attribution and Modifications (Apache License, Version 2.0):
   Mathlib imports, refactored uniform Fourier lemmas into `C71a/FourierUniform.lean`,
   and replaced the witness construction with the `C71a` multi-stage AG(2,3)
   Lyapunov formalization.
+
+Third-Party Methodology Attribution (MIT License):
+- The positive-bias AG(2,3) edge-gap injection and Lyapunov round construction
+  adapts the mathematical construction of Alex Gu (companion repository under
+  GitHub account `FireflySentinel`, MIT License; full MIT license text
+  reproduced in `THIRD_PARTY_NOTICES.md`).

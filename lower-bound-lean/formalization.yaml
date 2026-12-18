@@ -9,12 +9,9 @@ project:
     6521851167688 / 10^12 = 6.521851167688 for constant 71a in
     teorth/optimizationproblems (raising the closest prior starred threshold
     [Kaw2026-71a] at 6.521851167681* by 7 / 10^12). Adapts the positive-bias
-    AG(2,3) edge-gap injection and Lyapunov round dynamics of Gu (2026),
-    building on Vats (2026), using a base stage T0 followed by eight dependent
-    stages T1-T8 (66 joint steps and 5 expand9 steps), an 18-variable monotone
-    seed gate of uniform mean 59/131072, and a balanced closing gate. Orbit
-    reductions (G_72 and D_4) and 2^96-scaled integer 2-jet interval checks
-    are evaluated inside the Lean 4.36.0 kernel via decide +kernel.
+    AG(2,3) edge-gap injection and Lyapunov round dynamics of Alex Gu (2026),
+    building on Vats (2026), with in-kernel Lean 4.36.0 verification via
+    decide +kernel over orbit-reduced integer 2-jet interval certificates.
   authors:
     - "G. Du"
   license: "Apache-2.0"
@@ -39,9 +36,12 @@ sources:
     location: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/6e9d42ee5eaaa806103f00ae67a7f1a975158f19/fourier-entropy-influence"
     relationship: "adapts"
     note: >-
-      Introduces the positive-bias Psi potential, conditionally shared edge-gap
-      injection decomposition, quadratic penalty bound for self-dual marked
-      gates, Lyapunov round iteration, and balanced closing gate.
+      MIT License (copyright FireflySentinel; verbatim MIT license text
+      reproduced in ../THIRD_PARTY_NOTICES.md; mathematical construction
+      adapted, no Lean code copied directly). Introduces the positive-bias Psi
+      potential, conditionally shared edge-gap injection decomposition,
+      quadratic penalty bound for self-dual marked gates, Lyapunov round
+      iteration, and balanced closing gate.
     author_endorsement: "not-contacted"
   - title: "Independent Lean 4 formalization and dual interval-arithmetic replay of [Vat2026] Theorem 1.1 for C_71"
     authors:
@@ -60,7 +60,7 @@ sources:
     authors:
       - "Jagrit Vats"
     id: "doi:10.5281/zenodo.24602034"
-    type: "other"
+    type: "paper"
     location: "https://github.com/jagritvats/fei-c71-record/tree/05323fdfcb458d4d0976400ede79044ab8b019a9"
     relationship: "background"
     note: >-
