@@ -1,0 +1,11 @@
+This repository contains a Lean 4 formalization of a lower bound on the
+Fourier Entropy-Influence constant C_71 (constant 71a in teorth/optimizationproblems).
+
+Attribution (Apache License 2.0):
+- The problem statement and Fourier-Walsh definitions in
+  `lower-bound-lean/Challenge.lean` and the uniform Boolean Fourier analysis
+  and O'Donnell-Tan block-composition lemmas in
+  `lower-bound-lean/C71a/FourierUniform.lean` are adapted from
+  `outside-context/tao-c71-verification`
+  (commit `6a9647357c20d5b06cc299ca65d31452829062bc`),
+  licensed under the Apache License, Version 2.0.

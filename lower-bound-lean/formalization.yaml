@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fourier Entropy-Influence Lower Bound C_71 > 6521851167688 / 10^12"
+  description: >-
+    End-to-end Lean 4.36.0 + Mathlib formalization proving
+    Tao71a.fei_c71_verified_certificate with threshold
+    6521851167688 / 10^12 = 6.521851167688 for constant 71a in
+    teorth/optimizationproblems (both C_mon and C_71). This improves the
+    previously recorded starred lower bound 6.521851167681* ([Kaw2026-71a]) by
+    7 / 10^12, [Gu2026] (6.52185116767*) by 1.8e-11, and the previously
+    recorded unstarred lower bound 6.521851167347822397 ([Vat2026]) by more
+    than 3.4e-10. Adapts the positive-bias AG(2,3) edge-gap injection and
+    Lyapunov round dynamics of Gu (2026) and Vats (2026) on the invariant
+    interval [899/2000000, 903/2000000] with split 451/1000000, curvature
+    weight A = 531/100, an 8-tier arm schedule (66 joint steps and 5 expand9
+    steps), an 18-variable monotone seed gate of exact uniform mean
+    59/131072, and a balanced closing gate. All G_72 and D_4 orbit reductions
+    and 2^96-scaled integer 2-jet interval inequalities are checked inside
+    the Lean 4.36.0 kernel via decide +kernel, with no sorry, no
+    native_decide, no set_option, and only standard axioms.
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.DM"
+  msc2020:
+    - "42C10"
+    - "06E30"
+    - "94A17"
+
+sources:
+  - title: "Conditionally shared inputs and a lower bound for the Fourier Entropy-Influence constant of monotone Boolean functions"
+    authors:
+      - "Alex Gu"
+    id: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/6e9d42ee5eaaa806103f00ae67a7f1a975158f19/fourier-entropy-influence"
+    type: "other"
+    location: "https://github.com/FireflySentinel/optimization-constants-llm-experiment/tree/6e9d42ee5eaaa806103f00ae67a7f1a975158f19/fourier-entropy-influence"
+    relationship: "adapts"
+    note: >-
+      Introduces the positive-bias Psi potential, conditionally shared edge-gap
+      injection decomposition, quadratic penalty bound for self-dual marked
+      gates, Lyapunov round iteration, and balanced closing gate adapted here
+      with an 8-tier schedule and full in-kernel Lean 4.36.0 verification.
+    author_endorsement: "not-contacted"
+  - title: "Independent Lean 4 formalization and dual interval-arithmetic replay of [Vat2026] Theorem 1.1 for C_71"
+    authors:
+      - "outside-context"
+    id: "doi:10.5281/zenodo.24777753"
+    type: "other"
+    location: "https://github.com/outside-context/tao-c71-verification/tree/6a9647357c20d5b06cc299ca65d31452829062bc"
+    relationship: "adapts"
+    note: >-
+      Apache-2.0 source for the unweakened Boolean Fourier-Walsh Challenge.lean
+      definitions and the uniform Boolean Fourier analysis and O'Donnell-Tan
+      block-composition lemmas in C71a/FourierUniform.lean (with the lower-bound
+      threshold updated to 6521851167688 / 10^12).
+    author_endorsement: "not-contacted"
+  - title: "Breaking the Fourier Entropy-Influence Lower Bound Record via Single-Variable Fixing and Edge-Gap Injection on AG(2,3)"
+    authors:
+      - "Jagrit Vats"
+    id: "doi:10.5281/zenodo.24602034"
+    type: "other"
+    location: "https://github.com/jagritvats/fei-c71-record/tree/05323fdfcb458d4d0976400ede79044ab8b019a9"
+    relationship: "background"
+    note: >-
+      Introduces the 9-variable AG(2,3) core and coupled spine edge-gap
+      injection (prior unstarred bound > 6.521851167347822397).
+    author_endorsement: "not-contacted"
+  - title: "Improved Lower Bound for the Monotone and General Fourier Entropy-Influence Constants (C_71 >= C_mon > 6.521851167681)"
+    authors:
+      - "Reid Ryo Kawane"
+    id: "doi:10.5281/zenodo.25248544"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25248544"
+    relationship: "background"
+    note: >-
+      Prior starred lower bound > 6.521851167681*.
+    author_endorsement: "not-contacted"
+  - title: "A Composition Theorem for the Fourier Entropy-Influence Conjecture"
+    authors:
+      - "Ryan O'Donnell"
+      - "Li-Yang Tan"
+    id: "doi:10.1007/978-3-642-39206-1_66"
+    type: "paper"
+    location: "https://doi.org/10.1007/978-3-642-39206-1_66"
+    relationship: "background"
+    note: >-
+      Block-composition amplification C >= H[f] / (I[f] - 1) for balanced
+      Boolean functions with I[f] > 1.
+    author_endorsement: "not-contacted"
+  - title: "Optimization Problems: Constant 71a (Fourier Entropy-Influence constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/71a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/71a.md"
+    relationship: "background"
+    note: >-
+      Problem registry tracking upper and lower bounds on C_71.
+
+status:
+  scope: >-
+    Formalizes Tao71a.fei_c71_verified_certificate in Lean 4.36.0 + Mathlib,
+    proving Parseval's identity, spectral-to-combinatorial total influence,
+    existence of a finite balanced monotone Boolean function with I[f] > 1 and
+    H[f] / (I[f] - 1) > 6521851167688 / 10^12, and the resulting universal
+    lower bounds on both C_mon and C_71.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Tao71a.fei_c71_verified_certificate"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "Offline schedule optimization, certificate generation, and Lean 4 formalization and tactic proof assistance."
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    Matches the exact Boolean Fourier-Walsh specification of Challenge.lean
+    from outside-context/tao-c71-verification (commit 6a964735), updating only
+    the rational lower-bound threshold to 6521851167688 / 10^12 and adding
+    Lean 4.36.0 module headers. The witness dimension n is finite and
+    non-effective (proved via exists_nat_gt on the strictly increasing Lyapunov
+    potential).
+
+review:
+  status: "unreviewed"
