@@ -1,5 +1,12 @@
 module
 
+/-
+Adapted from whetstone-math (GitHub: outside-context), tao-c71-verification,
+commit 6a9647357c20d5b06cc299ca65d31452829062bc.
+Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
+Modified by G. Du, 2026, for Lean 4.36.0 and the C71a development.
+-/
+
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Data.Fin.VecNotation

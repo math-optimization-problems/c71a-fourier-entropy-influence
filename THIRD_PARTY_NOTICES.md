@@ -1,10 +1,10 @@
 # Third-Party Notices
 
-This repository is licensed under the Apache License, Version 2.0 (see `LICENSE` and `NOTICE`).
+Copyright (c) 2026 G. Du. This repository is licensed under the Apache License, Version 2.0 (see `LICENSE` and `NOTICE`).
 
-## 1. `outside-context/tao-c71-verification` (Apache License 2.0)
+## 1. `tao-c71-verification` by `whetstone-math` (Apache License 2.0)
 
-The Boolean Fourier–Walsh specification in `lower-bound-lean/Challenge.lean` and the uniform Boolean Fourier analysis and O'Donnell–Tan block-composition lemmas in `lower-bound-lean/C71a/FourierUniform.lean` are adapted from `https://github.com/outside-context/tao-c71-verification/tree/6a9647357c20d5b06cc299ca65d31452829062bc` (`doi:10.5281/zenodo.24777753`), licensed under the Apache License, Version 2.0 (see `LICENSE` and `NOTICE`).
+The Boolean Fourier–Walsh specification in `lower-bound-lean/Challenge.lean` and `lower-bound-lean/Solution.lean`, and the uniform Boolean Fourier analysis and O'Donnell–Tan block-composition lemmas in `lower-bound-lean/C71a/FourierUniform.lean`, are adapted and modified from `whetstone-math` (GitHub: `outside-context`), `https://github.com/outside-context/tao-c71-verification/tree/6a9647357c20d5b06cc299ca65d31452829062bc` (`doi:10.5281/zenodo.24777753`), licensed under the Apache License, Version 2.0 (see `LICENSE` and `NOTICE`).
 
 ## 2. `FireflySentinel/optimization-constants-llm-experiment` (MIT License)
 

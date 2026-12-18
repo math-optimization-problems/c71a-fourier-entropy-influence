@@ -4,22 +4,17 @@ version: "v0.4"
 project:
   name: "Fourier Entropy-Influence Lower Bound C_71 > 6521851167688 / 10^12"
   description: >-
-    End-to-end Lean 4.36.0 + Mathlib formalization proving
+    Lean 4.36.0 + Mathlib formalization proving
     Tao71a.fei_c71_verified_certificate with threshold
     6521851167688 / 10^12 = 6.521851167688 for constant 71a in
-    teorth/optimizationproblems (both C_mon and C_71). This improves the
-    previously recorded starred lower bound 6.521851167681* ([Kaw2026-71a]) by
-    7 / 10^12, [Gu2026] (6.52185116767*) by 1.8e-11, and the previously
-    recorded unstarred lower bound 6.521851167347822397 ([Vat2026]) by more
-    than 3.4e-10. Adapts the positive-bias AG(2,3) edge-gap injection and
-    Lyapunov round dynamics of Gu (2026) and Vats (2026) on the invariant
-    interval [899/2000000, 903/2000000] with split 451/1000000, curvature
-    weight A = 531/100, an 8-tier arm schedule (66 joint steps and 5 expand9
-    steps), an 18-variable monotone seed gate of exact uniform mean
-    59/131072, and a balanced closing gate. All G_72 and D_4 orbit reductions
-    and 2^96-scaled integer 2-jet interval inequalities are checked inside
-    the Lean 4.36.0 kernel via decide +kernel, with no sorry, no
-    native_decide, no set_option, and only standard axioms.
+    teorth/optimizationproblems (raising the closest prior starred threshold
+    [Kaw2026-71a] at 6.521851167681* by 7 / 10^12). Adapts the positive-bias
+    AG(2,3) edge-gap injection and Lyapunov round dynamics of Gu (2026),
+    building on Vats (2026), using a base stage T0 followed by eight dependent
+    stages T1-T8 (66 joint steps and 5 expand9 steps), an 18-variable monotone
+    seed gate of uniform mean 59/131072, and a balanced closing gate. Orbit
+    reductions (G_72 and D_4) and 2^96-scaled integer 2-jet interval checks
+    are evaluated inside the Lean 4.36.0 kernel via decide +kernel.
   authors:
     - "G. Du"
   license: "Apache-2.0"
@@ -46,21 +41,20 @@ sources:
     note: >-
       Introduces the positive-bias Psi potential, conditionally shared edge-gap
       injection decomposition, quadratic penalty bound for self-dual marked
-      gates, Lyapunov round iteration, and balanced closing gate adapted here
-      with an 8-tier schedule and full in-kernel Lean 4.36.0 verification.
+      gates, Lyapunov round iteration, and balanced closing gate.
     author_endorsement: "not-contacted"
   - title: "Independent Lean 4 formalization and dual interval-arithmetic replay of [Vat2026] Theorem 1.1 for C_71"
     authors:
-      - "outside-context"
+      - "whetstone-math"
     id: "doi:10.5281/zenodo.24777753"
     type: "other"
     location: "https://github.com/outside-context/tao-c71-verification/tree/6a9647357c20d5b06cc299ca65d31452829062bc"
     relationship: "adapts"
     note: >-
-      Apache-2.0 source for the unweakened Boolean Fourier-Walsh Challenge.lean
-      definitions and the uniform Boolean Fourier analysis and O'Donnell-Tan
-      block-composition lemmas in C71a/FourierUniform.lean (with the lower-bound
-      threshold updated to 6521851167688 / 10^12).
+      Apache-2.0 source by whetstone-math (GitHub: outside-context) for the
+      Boolean Fourier-Walsh specification in Challenge.lean and Solution.lean
+      and the uniform Boolean Fourier analysis and O'Donnell-Tan
+      block-composition lemmas in C71a/FourierUniform.lean.
     author_endorsement: "not-contacted"
   - title: "Breaking the Fourier Entropy-Influence Lower Bound Record via Single-Variable Fixing and Edge-Gap Injection on AG(2,3)"
     authors:
@@ -73,7 +67,7 @@ sources:
       Introduces the 9-variable AG(2,3) core and coupled spine edge-gap
       injection (prior unstarred bound > 6.521851167347822397).
     author_endorsement: "not-contacted"
-  - title: "Improved Lower Bound for the Monotone and General Fourier Entropy-Influence Constants (C_71 >= C_mon > 6.521851167681)"
+  - title: "Improved Lower Bound for the Monotone and General Fourier Entropy-Influence Constants"
     authors:
       - "Reid Ryo Kawane"
     id: "doi:10.5281/zenodo.25248544"
@@ -112,11 +106,8 @@ sources:
 
 status:
   scope: >-
-    Formalizes Tao71a.fei_c71_verified_certificate in Lean 4.36.0 + Mathlib,
-    proving Parseval's identity, spectral-to-combinatorial total influence,
-    existence of a finite balanced monotone Boolean function with I[f] > 1 and
-    H[f] / (I[f] - 1) > 6521851167688 / 10^12, and the resulting universal
-    lower bounds on both C_mon and C_71.
+    Solution.lean and its 57 local supporting modules under C71a/.
+    Challenge.lean (containing the Comparator placeholder sorry) is excluded.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -136,21 +127,23 @@ status:
 automation:
   methods:
     - method: "agent"
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "not tracked"
-      prompting_notes: "Offline schedule optimization, certificate generation, and Lean 4 formalization and tactic proof assistance."
-  spend_usd: "not tracked"
+      prompting_notes: >-
+        Offline schedule optimization and certificate table generation (search
+        scripts not included in this repository), together with AI-assisted
+        Lean 4 formalization and tactic proof authoring.
 
 fidelity:
   divergences: >-
-    Matches the exact Boolean Fourier-Walsh specification of Challenge.lean
-    from outside-context/tao-c71-verification (commit 6a964735), updating only
-    the rational lower-bound threshold to 6521851167688 / 10^12 and adding
-    Lean 4.36.0 module headers. The witness dimension n is finite and
-    non-effective (proved via exists_nat_gt on the strictly increasing Lyapunov
-    potential).
+    Reuses the Boolean Fourier-Walsh definitions and five-conjunct certificate
+    structure from whetstone-math (GitHub: outside-context), tao-c71-verification
+    (commit 6a964735), updating the rational threshold to 6521851167688 / 10^12
+    and adding Lean 4.36.0 module headers. Lean proves a common balanced monotone
+    witness f with H[f] / (I[f] - 1) > q and C > q for every admissible monotone
+    or general FEI constant C; taking the infimum (with the usual extended-real
+    convention) yields C_mon > q and C_71 > q without defining sInf in Lean.
+    The proof establishes a finite witness without extracting its dimension or
+    an explicit truth table.
 
 review:
   status: "unreviewed"
+  notes: "No independent referee report is included."

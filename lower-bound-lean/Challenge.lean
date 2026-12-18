@@ -11,16 +11,10 @@ public import Mathlib.Data.Fintype.Powerset
 Challenge specification for `teorth/optimizationproblems` constant `71a`
 (Friedgut–Kalai Fourier Entropy–Influence conjecture, for both `C_mon` and `C_71`).
 
-Defines Boolean Fourier–Walsh coefficients (`Tao71a.fourierCoeff`), spectral
-entropy (`Tao71a.specEntropy`), total influence (`Tao71a.totalInfluence`),
-coordinatewise monotonicity (`Tao71a.IsMonotone`), and universal FEI constants
-(`Tao71a.IsMonotoneFEIConstant`, `Tao71a.IsFEIConstant`) directly over Mathlib
-(adapted from `outside-context/tao-c71-verification` at commit `6a964735`,
-Apache-2.0, with threshold updated to `6521851167688 / 10^12`). States
-`Tao71a.fei_c71_verified_certificate`: Parseval's identity, spectral-to-combinatorial
-total influence, existence of a finite balanced monotone Boolean function with
-`I[f] > 1` and `H[f] / (I[f] - 1) > 6521851167688 / 10^12`, and the resulting
-lower bounds `C > 6521851167688 / 10^12` on both `C_mon` and `C_71`.
+Adapted from `whetstone-math` (GitHub: `outside-context`), `tao-c71-verification`,
+commit `6a9647357c20d5b06cc299ca65d31452829062bc` (Apache-2.0), updating the
+rational target threshold to `6521851167688 / 10^12` and using standard
+uniform `{-1, +1}^n` Fourier–Walsh normalization and base-2 spectral entropy.
 -/
 
 @[expose] public section
@@ -62,9 +56,10 @@ def IsMonotoneFEIConstant (C : ℝ) : Prop :=
 def IsFEIConstant (C : ℝ) : Prop :=
   ∀ (n : ℕ) (f : (Fin n → Bool) → Bool), specEntropy f ≤ C * totalInfluence f
 
-/-- Verified lower bound `C_71 >= C_mon > 6521851167688 / 10^12` via Parseval's identity,
-    the spectral-to-combinatorial total influence identity, and a balanced monotone witness
-    with `I[f] > 1` and `H[f] / (I[f] - 1) > 6521851167688 / 10^12`. -/
+/-- Target lower bound for `C_mon` and `C_71`: Parseval's identity,
+    the spectral-to-combinatorial total influence identity, existence of a
+    balanced monotone witness with `I[f] > 1` and `H[f] / (I[f] - 1) > 6521851167688 / 10^12`,
+    and strict lower bounds `C > 6521851167688 / 10^12` on all admissible FEI constants. -/
 theorem fei_c71_verified_certificate :
     (∀ (n : ℕ) (f : (Fin n → Bool) → Bool),
       ∑ S : Finset (Fin n), (fourierCoeff f S) ^ 2 = 1) ∧

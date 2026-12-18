@@ -1,5 +1,12 @@
 module
 
+/-
+Copyright (c) 2026 G. Du. Licensed under the Apache License, Version 2.0.
+Fourier-Walsh specification definitions adapted from whetstone-math
+(GitHub: outside-context), tao-c71-verification,
+commit 6a9647357c20d5b06cc299ca65d31452829062bc (Apache-2.0); see LICENSE and NOTICE.
+-/
+
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Pi
